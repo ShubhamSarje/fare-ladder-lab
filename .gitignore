@@ -1,0 +1,8 @@
+node_modules/
+web/dist/
+fareladder.duckdb
+fareladder.duckdb.wal
+data/processed/fares_clean.csv
+__pycache__/
+.DS_Store
+.vercel
