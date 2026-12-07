@@ -6,3 +6,4 @@ data/processed/fares_clean.csv
 __pycache__/
 .DS_Store
 .vercel
+video/
