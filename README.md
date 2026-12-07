@@ -11,7 +11,7 @@ A pricing analysis of 1.74 million real airline fares on four competitive US rou
 
 ---
 
-## [Live tool: Fare Ladder Lab](https://fare-ladder-lab.vercel.app) · [55-second demo (with voice)](assets/fare-ladder-lab-demo.mp4) · [Full findings](FINDINGS.md)
+## [Live tool: Fare Ladder Lab](https://fare-ladder-lab.vercel.app) · [55-second demo (with voice)](assets/fare-ladder-lab-demo.mp4) · [2-minute guided walkthrough](assets/fare-ladder-lab-walkthrough.mp4) · [Full findings](FINDINGS.md)
 
 ![Fare Ladder Lab, pricing terminal theme](assets/dashboard.png)
 
@@ -177,7 +177,7 @@ fare-ladder-lab/
 │   ├── src/
 │   ├── public/data/              # Snapshot of the SQL tables as JSON
 │   └── package.json
-└── assets/                       # Screenshots and fare-ladder-lab-demo.mp4 (55-second voiced demo)
+└── assets/                       # Screenshots, fare-ladder-lab-demo.mp4 (55-second demo) and fare-ladder-lab-walkthrough.mp4 (2-minute guided tour)
 ```
 
 **Run the tool locally:** `cd web && npm install && npm run dev`
