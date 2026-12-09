@@ -67,6 +67,17 @@ Of 32,160 flights observed both 21+ days out and inside 7 days, **8,086 (25%)** 
 In revenue-management terms this is a markdown signal: demand was forecast too high, or unsold seats were released cheaply late. It also trains customers to wait.
 *Query:* `sql/05_leakage.sql` (`leak_late`)
 
+**Is it just competitive matching?** (a fair challenge raised by an airline distribution practitioner) Comparing each close-in low with the cheapest rival fare on the same market, flight date and search day:
+
+| Late markdown type | Flights | Share |
+|---|---|---|
+| Still priced **above** the cheapest rival | 5,846 | **72.3%** |
+| Matching the cheapest rival (within ±3%) | 1,280 | 15.8% |
+| Below the cheapest rival | 960 | 11.9% |
+
+About 28% are consistent with matching or undercutting a competitor. The other 72% stayed above the cheapest rival, so they look like the airline opening lower buckets on its own rather than a forced match. Caveats: this compares against the route's cheapest rival, not the specific rival flight at a similar time, and search data can't show whether close-in cuts created new trips or only shifted share.
+*Query:* `sql/07_late_markdown_matching.sql`
+
 ## 6. United leads on its hub route; most moves are not matched
 
 A "move" is a change of 5% or more in an airline's lowest fare for the same flight from one search day to the next. **United made the first move 75% of the time on EWR–ORD** (American 65%), against roughly 31–49% for airlines on the other routes. Across all routes, only **about 1 in 5** first moves was matched by a competitor within 2 days, and **51–61% of moves were increases**.

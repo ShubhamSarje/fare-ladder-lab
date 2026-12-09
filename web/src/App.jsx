@@ -6,7 +6,7 @@ import {
 } from 'recharts'
 
 const FILES = ['meta', 'kpi_scorecard', 'fare_ladder', 'booking_curve', 'day_transitions', 'ap_cliffs',
-  'leakage_summary', 'ladder_gaps', 'price_moves_summary', 'monitor_daily', 'close_in_premium']
+  'leakage_summary', 'ladder_gaps', 'price_moves_summary', 'monitor_daily', 'close_in_premium', 'late_matching']
 const ROUTES = ['EWR–ORD', 'LAX–SFO', 'BOS–MIA', 'DFW–LGA']
 const COLORS = { United: '#5ad1ff', American: '#ff8a5c', Delta: '#b18cff', JetBlue: '#7aa2ff', Alaska: '#38e08b', Spirit: '#ffe14d', Frontier: '#ff6fb5' }
 const FLAG_INFO = {
@@ -271,6 +271,11 @@ export default function App() {
           </ResponsiveContainer>
         </div>
         <div className="insight">Network-wide, 8,086 flights sold cheaper inside a week than their cheapest fare 21+ days out (18–34% of each network airline's flights). That points to demand forecast too high or leftover seats dumped late.</div>
+        {(() => {
+          const lm = d.late_matching.filter(r => r.route === route); const tot = lm.reduce((s, r) => s + r.flights, 0)
+          const pct = t => tot ? (100 * (lm.find(r => r.markdown_type.startsWith(t))?.flights || 0) / tot).toFixed(0) : '–'
+          return <div className="insight" style={{ borderColor: 'var(--amber)', color: 'var(--amber)' }}>Just competitive matching? On {route}, of {tot.toLocaleString()} late-markdown flights, {pct('Matching')}% matched the cheapest rival that day (±3%), {pct('Below')}% went below it, and {pct('Still')}% stayed above it, so most were not forced matches (network-wide: 16% / 12% / 72%).</div>
+        })()}
       </motion.section>
 
       <Simulator d={d} route={route} airline={airline} ladder={ladder} />

@@ -33,6 +33,7 @@ dump("close_in_premium", """SELECT route, airline, carrier_type,
    round(median(total_fare) FILTER (WHERE dtd>=21),0) adv_fare, round(median(total_fare) FILTER (WHERE dtd<=6),0) close_fare,
    round(100*(median(total_fare) FILTER (WHERE dtd<=6)/median(total_fare) FILTER (WHERE dtd>=21)-1),1) close_in_premium_pct
    FROM fares WHERE fare_family<>'Premium' GROUP BY ALL ORDER BY route, close_in_premium_pct DESC""")
+dump("late_matching", """SELECT route, markdown_type, count(*) flights FROM late_markdown_matching GROUP BY ALL ORDER BY route, flights DESC""")
 dump("meta", """SELECT count(*) fares, count(DISTINCT leg_id) flights, count(DISTINCT market) markets, count(DISTINCT airline) airlines,
    min(search_date) first_search, max(search_date) last_search,
    (SELECT round(100.0*avg(CASE WHEN ap_days IS NOT NULL THEN 1 ELSE 0 END),1) FROM fares) pct_ap_decoded FROM fares""")

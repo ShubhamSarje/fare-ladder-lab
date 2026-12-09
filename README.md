@@ -119,6 +119,7 @@ Exported the SQL tables to static JSON ([`scripts/03_export_app_data.py`](script
 
 - **Search results, not bookings:** leakage dollars are indicative per-seat gaps, not realised revenue.
 - **Lowest fare only:** each observation is the lowest fare shown for a flight, so higher rungs appear only after cheaper ones close.
+- **Late markdowns vs matching:** 72% of late-markdown flights stayed above the cheapest rival that day; 28% matched or undercut it (`sql/07`). Search data can't show whether cuts created trips or shifted share.
 - **Seats remaining** on Expedia counts seats at that price, not on the plane, so it is not used as a load factor (an earlier "scarce seats sold cheap" flag was dropped for this reason).
 - **Time-zone offset:** the 7-day and 3-day cliffs appear one day later than the rule.
 - **Typical AP per class** is the most common rule seen for that class, so neighbouring rungs are not always in strict order.
@@ -150,6 +151,7 @@ Detail and evidence are in [FINDINGS.md](FINDINGS.md).
 | Competitor position, price moves, leader/follower detection | `sql/04_competitor_monitor.sql` |
 | Rule-based revenue leakage flags | `sql/05_leakage.sql` |
 | KPI scorecard | `sql/06_kpis.sql` |
+| Competitive-matching test for late markdowns | `sql/07_late_markdown_matching.sql` |
 | Interactive tool (React, Vite, Recharts, Framer Motion) | `web/` |
 
 ## Repository structure
@@ -169,7 +171,8 @@ fare-ladder-lab/
 │   ├── 03_booking_curve.sql      # Booking curves and advance-purchase cliffs
 │   ├── 04_competitor_monitor.sql # Competitor position, moves, leaders and followers
 │   ├── 05_leakage.sql            # Revenue leakage flags
-│   └── 06_kpis.sql               # KPI scorecard
+│   ├── 06_kpis.sql               # KPI scorecard
+│   └── 07_late_markdown_matching.sql # Are late markdowns just competitive matches?
 ├── data/
 │   ├── raw/                      # fareladder_nonstop_4routes.parquet (Kaggle extract)
 │   └── processed/                # fares_clean.parquet, ap_decoding_check.csv

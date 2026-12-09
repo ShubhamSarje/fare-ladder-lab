@@ -1,0 +1,32 @@
+𝗘𝗮𝗿𝗹𝘆 𝗯𝗼𝗼𝗸𝗲𝗿𝘀 𝗱𝗼𝗻'𝘁 𝗮𝗹𝘄𝗮𝘆𝘀 𝗴𝗲𝘁 𝘁𝗵𝗲 𝗯𝗲𝘀𝘁 𝗳𝗮𝗿𝗲.
+
+I analysed 1.74 million real airline fares across 4 competitive US routes and 7 airlines. On 𝟭 𝗶𝗻 𝟰 𝗳𝗹𝗶𝗴𝗵𝘁𝘀, the fare in the final week was cheaper than the cheapest fare three weeks out.
+
+That's the kind of revenue leak a pricing team wants to catch, so I built a tool to find it: 𝗙𝗮𝗿𝗲 𝗟𝗮𝗱𝗱𝗲𝗿 𝗟𝗮𝗯. 🎥 The video below walks through every part of it in about 2 minutes.
+
+𝗪𝗵𝗮𝘁 𝗜 𝗳𝗼𝘂𝗻𝗱:
+
+✈️ Fare basis codes hide the advance-purchase rule. I decoded it for 𝟵𝟳% 𝗼𝗳 𝗳𝗮𝗿𝗲𝘀, and 100% of them matched when each fare was actually on sale.
+
+📈 When 7-day fares expire, 𝟰𝟵% 𝗼𝗳 𝗳𝗹𝗶𝗴𝗵𝘁𝘀 𝗷𝘂𝗺𝗽 𝗮𝗻 𝗮𝘃𝗲𝗿𝗮𝗴𝗲 𝟭𝟭.𝟱% overnight. When 3-day fares expire, it's 63% of flights, +17.8%.
+
+🔄 𝗧𝗵𝗲 𝘀𝘂𝗿𝗽𝗿𝗶𝘀𝗲: ultra-low-cost carriers raise late fares the most (Frontier +161%, Spirit +69%). Network airlines barely move (+10–16%).
+
+🥇 On its Newark–Chicago hub route, 𝗨𝗻𝗶𝘁𝗲𝗱 𝗺𝗮𝗸𝗲𝘀 𝘁𝗵𝗲 𝗳𝗶𝗿𝘀𝘁 𝗽𝗿𝗶𝗰𝗲 𝗺𝗼𝘃𝗲 𝟳𝟱% 𝗼𝗳 𝘁𝗵𝗲 𝘁𝗶𝗺𝗲.
+
+𝗪𝗵𝗮𝘁 𝘁𝗵𝗲 𝘁𝗼𝗼𝗹 𝗱𝗼𝗲𝘀:
+
+• Fare ladders for every airline on the route
+• Booking curves with the advance-purchase cliffs marked
+• A competitor monitor showing who moves first and who follows
+• Revenue leakage flags
+• An ATPCO-style fare filing simulator that checks a new fare before it files
+
+𝗕𝘂𝗶𝗹𝘁 𝘄𝗶𝘁𝗵: Python, DuckDB SQL (window functions: LAG, DENSE_RANK, framed averages) and React.
+
+🔗 Try it live: https://fare-ladder-lab.vercel.app
+💻 Code and findings: https://github.com/ShubhamSarje/fare-ladder-lab
+
+This is my third aviation project, after RouteIQ and YYZ Revenue Runway. If you work in airline pricing or revenue management, I'd love your feedback.
+
+#PricingAnalytics #RevenueManagement #Aviation #DataAnalytics #SQL
